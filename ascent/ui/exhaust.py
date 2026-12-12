@@ -98,7 +98,7 @@ class Plume:
         self.fire = ParticleSystem(500, seed)
         self.smoke = ParticleSystem(700, seed + 1)
         self.gain = 1.0                 # plume density multiplier (Appearance tab)
-        self.smoke_alpha = 1.0        
+        self.smoke_alpha = 1.0
         self.smoke_enabled = True
         self.clear()
 

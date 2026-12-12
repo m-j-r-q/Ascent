@@ -11,6 +11,7 @@ from .constants import (SUN_COLOR, SUN_DIRECTION, SUN_GLOW_SIZE, SUN_GLOW_TEXTUR
 
 from .glutil import transform as _transform
 
+
 class SceneView(gl.GLViewWidget):
     """GL view with a far plane that includes the fixed, curved ground patch.
 

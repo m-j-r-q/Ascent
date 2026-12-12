@@ -140,6 +140,7 @@ def pole_segments(floor_z, count=8):
             segs += [[x, y, floor_z], [x, y, floor_z + height]]
     return np.array(segs, dtype=float)
 
+
 def _pairs(points):
     """Consecutive points -> line-segment pairs (p0,p1), (p1,p2), ..."""
     return np.repeat(points, 2, axis=0)[1:-1]

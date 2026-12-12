@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def q_mul(a, b):
     """Hamilton product a ⊗ b. Quaternions are [w, x, y, z]."""
     aw, ax, ay, az = a

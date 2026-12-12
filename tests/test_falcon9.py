@@ -11,6 +11,7 @@ from ascent.engine.rocket_io import motor_from_definition, params_from_definitio
 from ascent.engine.simulation import make_default_simulation
 from ascent.engine import earth
 
+
 def falcon():
     defn = falcon9_definition()
     curve, isp = motor_from_definition(defn)
@@ -22,16 +23,6 @@ def test_masses_match_the_published_liftoff_mass():
     assert p.initial_mass == pytest.approx(549054.0, abs=1.0)
     assert p.dry_mass == pytest.approx(138054.0, abs=1.0)
     assert p.propellant_mass == pytest.approx(411000.0)
-
-
-def test_thrust_and_specific_impulse_match_the_published_values():
-    _, p = falcon()
-    plant = Plant(p)
-    assert plant.thrust(0.0, p.initial_mass, 101325.0) == pytest.approx(7.607e6, rel=1e-6)
-    assert plant.thrust(0.0, p.initial_mass, 0.0) == pytest.approx(8.227e6, rel=1e-3)
-    assert plant.specific_impulse(101325.0) == pytest.approx(282.0)
-    assert plant.specific_impulse(0.0) == pytest.approx(311.0, rel=1e-3)
-    assert 1.3 < 7.607e6 / (p.initial_mass * G0) < 1.5            # liftoff thrust-to-weight
 
 
 def test_throttle_bucket_and_acceleration_limit():
@@ -56,6 +47,7 @@ def test_transonic_drag_rise():
     _, p = falcon()
     assert p.aero_at(1.1)[0] > 1.8 * p.aero_at(0.3)[0]
 
+
 def test_thrust_and_specific_impulse_match_the_published_values():
     _, p = falcon()
     plant = Plant(p)
@@ -66,6 +58,7 @@ def test_thrust_and_specific_impulse_match_the_published_values():
     assert plant.specific_impulse(101325.0) == pytest.approx(282.0)
     assert plant.specific_impulse(0.0) == pytest.approx(311.0, rel=1e-3)
     assert 1.3 < 7.607e6 / (p.initial_mass * G0) < 1.5
+
 
 def test_falcon_flies_a_stable_ascent_to_main_engine_cutoff():
     defn, params = falcon()
@@ -99,4 +92,4 @@ def test_falcon_flies_a_stable_ascent_to_main_engine_cutoff():
     i150 = int(np.argmin(np.abs(t - 150.0)))
     up = earth.up(x[i150, 0:3])
     elevation = np.degrees(np.arcsin(np.dot(q_to_R(x[i150, 6:10])[:, 0], up)))
-    assert abs(elevation - c["po_final"]) < 15.0       
+    assert abs(elevation - c["po_final"]) < 15.0

@@ -81,6 +81,7 @@ def test_controller_damps_rotation():
     cmd = PIDAttitudeController(PitchProgram.hold(90.0)).update(0.0, est)
     assert cmd[0] > 0.0             # spinning about +y -> gimbal that creates -y moment
 
+
 def test_actuator_dead_time_delays_the_response():
     act = GimbalActuator(delay=0.02)               # 4 physics steps at h = 5 ms
     cmd = np.array([0.05, 0.0])
@@ -92,6 +93,7 @@ def test_actuator_dead_time_delays_the_response():
 def test_actuator_without_dead_time_responds_immediately():
     act = GimbalActuator(delay=0.0)
     assert act.step(np.array([0.05, 0.0]), 0.005)[0] > 0.0
+
 
 def test_pitch_program_is_measured_from_the_local_horizon():
     R = earth.R_EARTH

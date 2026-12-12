@@ -214,7 +214,7 @@ class ControlPanel(QtWidgets.QWidget):
                 "g_limit": self.g_limit.value(), "g_rate": self.g_rate.value(),
                 "g_tau_ms": self.g_tau.value(), "g_delay_ms": self.g_delay.value(),
                 "crash_speed": self.crash_speed.value()}
-    
+
     def apply_control(self, c):
         """Load a rocket's recommended control settings into the Flight tab (None = no change)."""
         if not c:
@@ -228,6 +228,7 @@ class ControlPanel(QtWidgets.QWidget):
                 w.setValue(float(c[key]))
                 w.blockSignals(False)
         self.liveChanged.emit()
+
 
 class Readouts(QtWidgets.QGroupBox):
     FIELDS = ["Time", "Phase", "Altitude", "Speed", "Mach", "Drag coeff. Cd",

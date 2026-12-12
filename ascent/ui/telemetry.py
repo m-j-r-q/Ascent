@@ -1,5 +1,4 @@
 """Live telemetry plots. True, estimated and programmed values are drawn separately."""
-import numpy as np
 import pyqtgraph as pg
 from PySide6 import QtCore
 

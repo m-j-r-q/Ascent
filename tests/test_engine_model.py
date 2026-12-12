@@ -42,6 +42,7 @@ def test_acceleration_limiter_throttles_the_engine():
     assert plant.thrust(1.0, light) == pytest.approx(4.0 * G0 * light)     # 980.7 N < 1000 N: limited
     assert plant.thrust(1.0, 20.0) == 0.0                                  # no propellant left
 
+
 def test_explicit_propellant_mass_overrides_the_impulse_estimate():
     p = make(prop_mass=123.0)
     assert p.propellant_mass == 123.0

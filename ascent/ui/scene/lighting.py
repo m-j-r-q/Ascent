@@ -1,6 +1,7 @@
 """The sunlit shader (moved unchanged from the old scene3d.py), plus sharing and updating helpers."""
 from pyqtgraph.opengl import shaders
 
+
 def make_sunlit_shader(specular_strength=0.4, shininess=48.0, ambient_strength=0.48):
     """Directional sunlight with diffuse, ambient and Blinn-Phong specular."""
 
@@ -102,6 +103,7 @@ def make_sunlit_shader(specular_strength=0.4, shininess=48.0, ambient_strength=0
             "u_ambient_strength": [float(ambient_strength)],
         }
     )
+
 
 def shader_for(specular, shininess, ambient=0.48):
     """A fresh shader for every mesh, as in the original working code."""

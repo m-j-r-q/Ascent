@@ -132,7 +132,7 @@ class MainWindow(QtWidgets.QMainWindow):
                 curve = ThrustCurve.constant(s["thrust"], s["burn_time"])
                 isp = s["isp"]
         return params_from_definition(definition, curve, isp, use_engine_model=engine_model)
-    
+
     def _build_simulation(self):
         s = self.controls.rocket_settings()
         live = self.controls.live_settings()
@@ -198,7 +198,7 @@ class MainWindow(QtWidgets.QMainWindow):
         else:
             self.controls.set_motor_info(
                 f"Constant thrust. Peak thrust / weight at liftoff: {tw:.1f}", False, False)
-            
+
     def _load_motor(self):
         path, _ = QtWidgets.QFileDialog.getOpenFileName(
             self, "Load thrust curve", "", "Thrust curves (*.eng *.csv *.txt);;All files (*)")
@@ -415,6 +415,7 @@ class MainWindow(QtWidgets.QMainWindow):
                              snap["pressure"], snap["density"])
         self.scene.update_hud(snap)
         self.readouts.show_state(snap, sim.apogee, flight_phase(snap))
+
     # ---- export -------------------------------------------------------------
     def _export_csv(self):
         path, _ = QtWidgets.QFileDialog.getSaveFileName(

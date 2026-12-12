@@ -5,6 +5,7 @@ import numpy as np
 
 from .constants import EARTH_RADIUS, SUN_GLOW_TEXTURE_SIZE
 
+
 def make_sun_glow_image(size=SUN_GLOW_TEXTURE_SIZE):
     """Create a bright, boundary-free solar disc and atmospheric bloom."""
 
@@ -54,6 +55,7 @@ def make_sun_glow_image(size=SUN_GLOW_TEXTURE_SIZE):
 
     return image
 
+
 def curved_ground_mesh(extent, earth_radius=EARTH_RADIUS):
     """Create a triangulated circular patch of a sphere tangent to the launch plane.
 
@@ -99,6 +101,7 @@ def curved_ground_mesh(extent, earth_radius=EARTH_RADIUS):
     return vertices, np.asarray(faces, dtype=np.int32), float(
         earth_radius - sqrt(earth_radius * earth_radius - extent * extent)
     )
+
 
 def make_shadow_mesh(
     cx,
@@ -192,6 +195,7 @@ def make_shadow_mesh(
         np.asarray(faces, dtype=np.int32),
         np.asarray(colors, dtype=float),
     )
+
 
 def sky_sphere_mesh(lat_segments=48, lon_segments=96):
     """Return a unit sphere mesh used as a camera-centred sky backdrop."""

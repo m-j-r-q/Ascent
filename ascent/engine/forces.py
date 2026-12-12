@@ -34,6 +34,7 @@ def thrust_force_moment(T, gimbal_pitch, gimbal_yaw, engine_arm):
     r = np.array([-engine_arm, 0.0, 0.0])
     return F, np.cross(r, F)
 
+
 def aero_force_moment(v_body, omega_body, rho, params, cp_arm=None, cd=None, cn_alpha=None):
     """Aerodynamic force and moment about the CG, in the body frame.
 
@@ -56,6 +57,7 @@ def aero_force_moment(v_body, omega_body, rho, params, cp_arm=None, cd=None, cn_
     damp = -params.cmq * qbar * S * params.length ** 2 / (2.0 * max(V, 1.0))
     M = M + damp * np.array([0.0, omega_body[1], omega_body[2]])
     return F, M
+
 
 def ambient_pressure(h, env):
     """Air pressure [Pa] at altitude h for the chosen atmosphere model."""

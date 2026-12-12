@@ -9,6 +9,7 @@ COLUMNS = ["Name", "Mass [kg]", "Position from nose [m]", "Shape", "Length [m]",
 AERO_COLUMNS = ["Mach", "Cd", "CN alpha [1/rad]", "CP from nose [m]"]
 EXTRA_KEYS = ("visual", "motor", "engine", "control")
 
+
 def _spin(lo, hi, value, step, decimals=3, suffix=""):
     box = QtWidgets.QDoubleSpinBox()
     box.setRange(lo, hi)
@@ -278,7 +279,7 @@ class RocketEditor(QtWidgets.QWidget):
         defn = {"name": self.name.text(), "length": self.length.value(),
                 "diameter": self.diameter.value(), "x_cp": self.x_cp.value(),
                 "cd": self.cd.value(), "cn_alpha": self.cn_alpha.value(),
-                "cmq": self.cmq.value(), "components": components,}
+                "cmq": self.cmq.value(), "components": components}
         if self._grains is not None:
             defn["grains"] = copy.deepcopy(self._grains)
         else:

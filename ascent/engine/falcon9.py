@@ -59,7 +59,7 @@ def falcon9_definition():
         ],
         "motor": {"times": times, "thrust": [SL_THRUST * k for k in throttle], "isp": 282.0},
         "engine": {"prop_mass": 411000.0, "thrust_gain_vac": 0.0815,
-                   "isp_gain_vac": 0.1028, "max_accel_g": 4.0, "hold_down": 2.5,},
+                   "isp_gain_vac": 0.1028, "max_accel_g": 4.0, "hold_down": 2.5},
         "control": {"kp": 0.5, "ki": 0.02, "kd": 0.8, "po_start": 10.0, "po_end": 150.0,
                     "po_final": 25.0, "g_limit": 5.0, "g_rate": 20.0, "g_tau_ms": 60.0,
                     "g_delay_ms": 20.0},
